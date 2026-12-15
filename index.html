@@ -37,7 +37,7 @@ h2{font-size:18px;letter-spacing:-.55px;font-weight:780;margin:21px 2px 11px}
 .progress{height:8px;background:#e8eef8;border-radius:9px;overflow:hidden;margin:12px 0 8px}.progress span{display:block;height:100%;background:var(--accent);border-radius:9px}
 .minirow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
 nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(22px);border-top:1px solid #e5eaf2;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}
-nav button{border:0;background:none;color:#8490a2;font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:58px;padding:4px 3px}
+nav button{border:0;background:none;color:#8490a2;font-size:9px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;flex:1;padding:4px 1px}
 nav button span{font-size:20px;line-height:1.1}nav button.active{color:var(--accent);font-weight:800}nav button.active span{transform:translateY(-1px)}
 .fab{position:fixed;right:max(18px,calc((100vw - 520px)/2 + 16px));bottom:calc(82px + env(safe-area-inset-bottom));width:54px;height:54px;border:0;border-radius:18px;background:linear-gradient(145deg,#2868c8,#174b9e);color:white;font-size:28px;box-shadow:0 8px 22px rgba(36,91,181,.28);z-index:4}
 .page{display:none}.page.active{display:block}
@@ -167,6 +167,20 @@ nav{background:rgba(247,249,255,.84);border-top:1px solid var(--line);backdrop-f
 <div class="formcard"><b>История дополнительных расходов</b><div id="propertyCostsList"><div class="empty">Дополнительных расходов пока нет</div></div></div>
 </section>
 
+<section class="page" id="debtors">
+<div class="hero"><div class="label">Мне должны</div><div class="amount" id="debtorsTotal">0 ₽</div><div class="hero-grid"><div><small>Всего одолжил</small><b id="debtorsLent">0 ₽</b></div><div><small>Уже вернули</small><b id="debtorsReturned">0 ₽</b></div></div></div>
+<div class="section-head"><h2>Люди, которые мне должны</h2><button class="secondary" onclick="toggleDebtorForm()">＋ Добавить</button></div>
+<details class="fold" id="debtorAddFold"><summary>＋ Записать новый долг</summary><div class="formcard">
+<div class="field"><label>Кто должен</label><input id="debtorName" maxlength="80" placeholder="Имя или название"></div>
+<div class="row2"><div class="field"><label>Сумма, ₽</label><input id="debtorAmount" type="number" min="1" step="0.01" placeholder="10000"></div><div class="field"><label>Дата передачи</label><input id="debtorDate" type="date"></div></div>
+<div class="field"><label>За что / назначение</label><input id="debtorPurpose" maxlength="120" placeholder="Одолжил на ремонт"></div>
+<div class="field"><label>Срок возврата (необязательно)</label><input id="debtorDue" type="date"></div>
+<div class="field"><label>Комментарий</label><input id="debtorNote" maxlength="300" placeholder="Договорённости, реквизиты перевода..."></div>
+<button class="primary" onclick="addDebtor()">Сохранить долг</button></div></details>
+<div class="section-head"><h2>Текущие долги</h2></div><div id="debtorsList" class="list"></div>
+<div class="section-head"><h2>История возвратов</h2></div><div id="debtorPaymentsList" class="list"></div>
+</section>
+
 <section class="page" id="analytics">
 <h2>Аналитика</h2><div class="formcard"><div class="field"><label>Период</label><input type="month" id="analyticsMonth"></div><div class="minirow"><span>Расходы за месяц</span><b id="analyticsTotal">0 ₽</b></div><div class="barwrap" id="bars"></div></div>
 <h2>Расходы по категориям</h2><div class="list" id="categoryList"></div><h2>Сравнение с прошлым месяцем</h2><div class="formcard" id="monthCompare"></div><h2>Накопления</h2><div class="formcard" id="savingsAnalytics"></div>
@@ -188,7 +202,7 @@ nav{background:rgba(247,249,255,.84);border-top:1px solid var(--line);backdrop-f
 </div>
 <details class="fold"><summary>Настроить месячный бюджет</summary><div class="formcard"><b>Месячный бюджет</b><p class="note">Общий лимит расходов на месяц. Можно менять в любое время.</p><div class="field"><label>Лимит расходов, ₽</label><input id="monthlyBudget" type="number" min="0" step="1000" placeholder="Например, 100000"></div><button class="primary" onclick="saveBudget()">Сохранить бюджет</button></div></details>
 <div class="formcard"><b>Управление данными</b><p class="note">Удаление операций нельзя отменить. Сначала экспортируй резервную копию.</p><button class="secondary danger" onclick="clearData()">Удалить все операции</button></div>
-<div class="formcard"><b>О приложении</b><p class="note">Мои финансы 2.6 · Midnight Aurora<br>Локальный финансовый трекер для личного использования.</p></div>
+<div class="formcard"><b>О приложении</b><p class="note">Мои финансы 2.7 · Midnight Aurora<br>Локальный финансовый трекер для личного использования.</p></div>
 </section>
 </div>
 
@@ -198,7 +212,7 @@ nav{background:rgba(247,249,255,.84);border-top:1px solid var(--line);backdrop-f
 <button data-page="transactions" onclick="showPage('transactions')"><span>↕</span>Операции</button>
 <button data-page="mortgage" onclick="showPage('mortgage')"><span>⌂</span>Ипотека</button>
 <button data-page="analytics" onclick="showPage('analytics')"><span>▥</span>Аналитика</button>
-<button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Ещё</button>
+<button data-page="debtors" onclick="showPage('debtors')"><span>🤝</span>Должники</button><button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Ещё</button>
 </nav>
 
 <div class="modal action-modal" id="actionModal" onclick="if(event.target===this)closeActionMenu()"><div class="sheet action-sheet"><div class="sheethead"><div><div class="eyebrow">БЫСТРАЯ ЗАПИСЬ</div><h2 style="margin:4px 0 0">Что добавим?</h2></div><button class="close" onclick="closeActionMenu()">×</button></div><div class="action-grid">
@@ -224,16 +238,16 @@ nav{background:rgba(247,249,255,.84);border-top:1px solid var(--line);backdrop-f
 </div></div>
 <script>
 const KEY='myFinanceLocalV1'; // Совместимость с предыдущими версиями — ключ хранилища не меняется
-const defaults={transactions:[],mortgage:{principal:5800000,rate:6,payment:36000,debt:5800000,extraPlan:70000},monthlyBudget:0,goals:[],goalMoves:[],recurring:[],categoryBudgets:{},recurringGenerated:[],propertyLoans:[],propertyRepayments:[],propertyCosts:[],events:[]};
+const defaults={transactions:[],mortgage:{principal:5800000,rate:6,payment:36000,debt:5800000,extraPlan:70000},monthlyBudget:0,goals:[],goalMoves:[],recurring:[],categoryBudgets:{},recurringGenerated:[],propertyLoans:[],propertyRepayments:[],propertyCosts:[],events:[],debtors:[],debtorPayments:[]};
 let db=load();
-function load(){try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');return {...defaults,...raw,mortgage:{...defaults.mortgage,...(raw.mortgage||{})},transactions:Array.isArray(raw.transactions)?raw.transactions:[],goals:Array.isArray(raw.goals)?raw.goals:[],goalMoves:Array.isArray(raw.goalMoves)?raw.goalMoves:[],recurring:Array.isArray(raw.recurring)?raw.recurring:[],categoryBudgets:raw.categoryBudgets&&typeof raw.categoryBudgets==='object'?raw.categoryBudgets:{},recurringGenerated:Array.isArray(raw.recurringGenerated)?raw.recurringGenerated:[],propertyLoans:Array.isArray(raw.propertyLoans)?raw.propertyLoans:[],propertyRepayments:Array.isArray(raw.propertyRepayments)?raw.propertyRepayments:[],propertyCosts:Array.isArray(raw.propertyCosts)?raw.propertyCosts:[],events:Array.isArray(raw.events)?raw.events:[]}}catch(e){return structuredClone(defaults)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render();renderExtras()}
+function load(){try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');return {...defaults,...raw,mortgage:{...defaults.mortgage,...(raw.mortgage||{})},transactions:Array.isArray(raw.transactions)?raw.transactions:[],goals:Array.isArray(raw.goals)?raw.goals:[],goalMoves:Array.isArray(raw.goalMoves)?raw.goalMoves:[],recurring:Array.isArray(raw.recurring)?raw.recurring:[],categoryBudgets:raw.categoryBudgets&&typeof raw.categoryBudgets==='object'?raw.categoryBudgets:{},recurringGenerated:Array.isArray(raw.recurringGenerated)?raw.recurringGenerated:[],propertyLoans:Array.isArray(raw.propertyLoans)?raw.propertyLoans:[],propertyRepayments:Array.isArray(raw.propertyRepayments)?raw.propertyRepayments:[],propertyCosts:Array.isArray(raw.propertyCosts)?raw.propertyCosts:[],events:Array.isArray(raw.events)?raw.events:[],debtors:Array.isArray(raw.debtors)?raw.debtors:[],debtorPayments:Array.isArray(raw.debtorPayments)?raw.debtorPayments:[]}}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();renderExtras();renderDebtors()}
 const fmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Number(n)||0)+' ₽';
 const isoToday=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const monthNow=()=>isoToday().slice(0,7);
 let selectedMonth=monthNow();
 function monthOf(x){return (x.date||'').slice(0,7)}
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('fab').style.display=['home','transactions'].includes(p)?'block':'none';if(p==='analytics')renderAnalytics();if(p==='mortgage')renderMortgage();if(p==='transactions')renderTransactions();if(p==='settings')renderExtras()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('fab').style.display=['home','transactions'].includes(p)?'block':'none';if(p==='analytics')renderAnalytics();if(p==='mortgage')renderMortgage();if(p==='transactions')renderTransactions();if(p==='settings')renderExtras();if(p==='debtors')renderDebtors()}
 function txRows(arr){if(!arr.length)return '<div class="empty">Операций пока нет</div>';return arr.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(t=>`<div class="tx"><div class="ico">${t.type==='income'?'↗':t.type==='mortgage'?'⌂':(t.icon||'•')}</div><div class="txmain"><b>${esc(t.title||t.category||'Операция')}</b><small>${esc(t.category||'')} · ${fmtDate(t.date)}</small><div class="actions" style="margin-top:5px">${t.type==='mortgage'?'<span class="note">Ипотечный взнос</span>':`<button class="secondary" style="padding:5px 9px;font-size:11px" onclick="editTx('${esc(t.id)}')">Изменить</button><button class="secondary danger" style="padding:5px 9px;font-size:11px" onclick="deleteTx('${esc(t.id)}')">Удалить</button>`}</div></div><div class="txval ${t.type==='income'?'positive':''}">${t.type==='income'?'+':'−'}${fmt(t.amount)}</div></div>`).join('')}
 function fmtDate(s){if(!s)return '';let [y,m,d]=s.split('-');return `${d}.${m}.${y}`}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -337,7 +351,35 @@ async function exportData(){
   setTimeout(()=>URL.revokeObjectURL(url),60000);
   alert('Если файл не скачался автоматически, нажми появившуюся кнопку «Скачать резервную копию».');
 }
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.transactions)||!x.mortgage)throw 0;db={...defaults,...x,mortgage:{...defaults.mortgage,...x.mortgage},transactions:x.transactions,goals:Array.isArray(x.goals)?x.goals:[],goalMoves:Array.isArray(x.goalMoves)?x.goalMoves:[],recurring:Array.isArray(x.recurring)?x.recurring:[],categoryBudgets:x.categoryBudgets&&typeof x.categoryBudgets==='object'?x.categoryBudgets:{},recurringGenerated:Array.isArray(x.recurringGenerated)?x.recurringGenerated:[],propertyLoans:Array.isArray(x.propertyLoans)?x.propertyLoans:[],propertyRepayments:Array.isArray(x.propertyRepayments)?x.propertyRepayments:[],propertyCosts:Array.isArray(x.propertyCosts)?x.propertyCosts:[],events:Array.isArray(x.events)?x.events:[]};save();alert('Резервная копия восстановлена')}catch(_){alert('Не удалось прочитать файл резервной копии')}};r.readAsText(f);e.target.value=''}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.transactions)||!x.mortgage)throw 0;db={...defaults,...x,mortgage:{...defaults.mortgage,...x.mortgage},transactions:x.transactions,goals:Array.isArray(x.goals)?x.goals:[],goalMoves:Array.isArray(x.goalMoves)?x.goalMoves:[],recurring:Array.isArray(x.recurring)?x.recurring:[],categoryBudgets:x.categoryBudgets&&typeof x.categoryBudgets==='object'?x.categoryBudgets:{},recurringGenerated:Array.isArray(x.recurringGenerated)?x.recurringGenerated:[],propertyLoans:Array.isArray(x.propertyLoans)?x.propertyLoans:[],propertyRepayments:Array.isArray(x.propertyRepayments)?x.propertyRepayments:[],propertyCosts:Array.isArray(x.propertyCosts)?x.propertyCosts:[],events:Array.isArray(x.events)?x.events:[],debtors:Array.isArray(x.debtors)?x.debtors:[],debtorPayments:Array.isArray(x.debtorPayments)?x.debtorPayments:[]};save();alert('Резервная копия восстановлена')}catch(_){alert('Не удалось прочитать файл резервной копии')}};r.readAsText(f);e.target.value=''}
+
+function toggleDebtorForm(){const d=document.getElementById('debtorAddFold');d.open=!d.open;if(d.open){document.getElementById('debtorDate').value=isoToday();d.scrollIntoView({behavior:'smooth',block:'center'})}}
+function debtorPaid(id){return db.debtorPayments.filter(p=>String(p.debtorId)===String(id)).reduce((a,p)=>a+Number(p.amount||0),0)}
+function debtorBalance(d){return Math.max(0,Number(d.amount||0)-debtorPaid(d.id))}
+function addDebtor(){
+ const name=document.getElementById('debtorName').value.trim(),amount=Number(document.getElementById('debtorAmount').value);
+ if(!name||amount<=0){alert('Укажи имя и сумму больше нуля');return}
+ db.debtors.push({id:uid(),name,amount,date:document.getElementById('debtorDate').value||isoToday(),purpose:document.getElementById('debtorPurpose').value.trim(),due:document.getElementById('debtorDue').value,note:document.getElementById('debtorNote').value.trim()});
+ ['debtorName','debtorAmount','debtorPurpose','debtorDue','debtorNote'].forEach(id=>document.getElementById(id).value='');document.getElementById('debtorAddFold').open=false;save();alert('Долг записан')
+}
+function addDebtorPayment(id){
+ const d=db.debtors.find(x=>String(x.id)===String(id));if(!d)return;
+ const raw=prompt('Сколько вернули? Остаток: '+fmt(debtorBalance(d)));if(raw===null)return;
+ const amount=Number(raw.replace(',','.'));if(!Number.isFinite(amount)||amount<=0){alert('Укажи корректную сумму');return}
+ if(amount>debtorBalance(d)){alert('Сумма больше остатка долга');return}
+ const date=prompt('Дата возврата (ГГГГ-ММ-ДД)',isoToday());if(date===null)return;
+ db.debtorPayments.push({id:uid(),debtorId:d.id,amount,date:/^\d{4}-\d{2}-\d{2}$/.test(date)?date:isoToday()});save();alert('Возврат записан')
+}
+function deleteDebtor(id){if(!confirm('Удалить долг и всю историю его возвратов?'))return;db.debtors=db.debtors.filter(d=>String(d.id)!==String(id));db.debtorPayments=db.debtorPayments.filter(p=>String(p.debtorId)!==String(id));save()}
+function deleteDebtorPayment(id){if(!confirm('Удалить эту запись о возврате?'))return;db.debtorPayments=db.debtorPayments.filter(p=>String(p.id)!==String(id));save()}
+function renderDebtors(){
+ const list=document.getElementById('debtorsList');if(!list)return;
+ const total=db.debtors.reduce((a,d)=>a+debtorBalance(d),0),lent=db.debtors.reduce((a,d)=>a+Number(d.amount||0),0),returned=db.debtorPayments.reduce((a,p)=>a+Number(p.amount||0),0);
+ document.getElementById('debtorsTotal').textContent=fmt(total);document.getElementById('debtorsLent').textContent=fmt(lent);document.getElementById('debtorsReturned').textContent=fmt(returned);
+ list.innerHTML=db.debtors.length?db.debtors.slice().sort((a,b)=>debtorBalance(b)-debtorBalance(a)).map(d=>{const bal=debtorBalance(d),paid=debtorPaid(d.id);return `<div class="tx"><div class="txmain"><b>${esc(d.name)}</b><small>${esc(d.purpose||'Личный долг')} · выдал ${fmtDate(d.date)}${d.due?' · срок '+fmtDate(d.due):''}</small><div class="statline"><span>Получено обратно: ${fmt(paid)}</span><b>Остаток: ${fmt(bal)}</b></div>${d.note?`<div class="note">${esc(d.note)}</div>`:''}<div class="actions"><button class="smallbtn" onclick="addDebtorPayment('${esc(d.id)}')" ${bal<=0?'disabled':''}>＋ Записать возврат</button><button class="smallbtn danger" onclick="deleteDebtor('${esc(d.id)}')">Удалить</button></div></div></div>`}).join(''):'<div class="empty">Пока никто не должен. Нажми «Добавить», чтобы записать долг.</div>';
+ const hist=db.debtorPayments.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));document.getElementById('debtorPaymentsList').innerHTML=hist.length?hist.map(p=>{const d=db.debtors.find(x=>String(x.id)===String(p.debtorId));return `<div class="tx"><div class="txmain"><b>${esc(d?.name||'Удалённый должник')}</b><small>Возврат долга · ${fmtDate(p.date)}</small><button class="smallbtn danger" onclick="deleteDebtorPayment('${esc(p.id)}')">Удалить возврат</button></div><div class="txval positive">+${fmt(p.amount)}</div></div>`}).join(''):'<div class="empty">Возвратов пока нет</div>'
+}
+
 function clearData(){if(confirm('Точно удалить все операции? Параметры ипотеки сохранятся.')){db.transactions=[];save()}}
 processRecurring();render();renderExtras();updateTxCategories();['goalMoveDate','recStart'].forEach(id=>{let el=document.getElementById(id);if(el)el.value=isoToday()});if(document.getElementById('monthlyBudget'))document.getElementById('monthlyBudget').value=db.monthlyBudget||'';
 const auroraScheme=window.matchMedia('(prefers-color-scheme: dark)');function updateAuroraTheme(){const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.setAttribute('content',auroraScheme.matches?'#0b1020':'#f4f6fb')}updateAuroraTheme();if(auroraScheme.addEventListener)auroraScheme.addEventListener('change',updateAuroraTheme);else if(auroraScheme.addListener)auroraScheme.addListener(updateAuroraTheme);
