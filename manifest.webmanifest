@@ -1,0 +1,9 @@
+{
+  "name": "Мои финансы",
+  "short_name": "Финансы",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f7",
+  "theme_color": "#f6f7f8",
+  "lang": "ru"
+}

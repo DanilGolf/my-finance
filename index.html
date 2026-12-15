@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Мои финансы">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Мои финансы</title>
+<style>
+:root{--bg:#f5f6f7;--card:#fff;--ink:#17191d;--muted:#858b95;--line:#eceef1;--accent:#246b59;--soft:#eaf3ef;--red:#c65c56;--blue:#5877b7;--shadow:0 7px 25px rgba(20,30,40,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:520px;margin:auto;padding:env(safe-area-inset-top) 17px 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 18px}
+.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.04em}.brand{font-size:25px;font-weight:750;letter-spacing:-.7px;margin-top:3px}
+.month{border:1px solid var(--line);background:#fff;border-radius:13px;padding:9px 12px;color:#444}
+h2{font-size:19px;letter-spacing:-.4px;margin:22px 2px 12px}
+.hero{background:#192c28;color:white;border-radius:24px;padding:21px;box-shadow:var(--shadow)}
+.hero .label{font-size:13px;color:#c5d5d0}.amount{font-size:34px;font-weight:750;letter-spacing:-1px;margin:8px 0 17px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #ffffff24;padding-top:14px}
+.hero-grid small{display:block;color:#b8c9c3;font-size:12px;margin-bottom:5px}.hero-grid b{font-size:17px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.card{background:var(--card);border-radius:19px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.card small{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.card strong{font-size:20px;letter-spacing:-.5px}.card .sub{font-size:11px;color:var(--muted);margin-top:7px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 11px}.section-head h2{margin:0}
+.link{border:0;background:none;color:var(--accent);font-weight:650;padding:5px}
+.list{background:#fff;border-radius:19px;overflow:hidden;box-shadow:var(--shadow)}
+.tx{display:flex;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line);gap:12px}.tx:last-child{border:0}
+.ico{width:39px;height:39px;border-radius:13px;background:#f1f3f4;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.txmain{flex:1;min-width:0}.txmain b{display:block;font-size:14px}.txmain small{color:var(--muted);font-size:11px}
+.txval{font-weight:700;font-size:14px;white-space:nowrap}.negative{color:var(--ink)}.positive{color:var(--accent)}
+.progress{height:8px;background:#edf0ef;border-radius:9px;overflow:hidden;margin:12px 0 8px}.progress span{display:block;height:100%;background:var(--accent);border-radius:9px}
+.minirow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}
+nav button{border:0;background:none;color:#858b95;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:58px;padding:3px}
+nav button span{font-size:20px}nav button.active{color:var(--accent);font-weight:700}
+.fab{position:fixed;right:max(20px,calc((100vw - 520px)/2 + 18px));bottom:calc(82px + env(safe-area-inset-bottom));width:56px;height:56px;border:0;border-radius:19px;background:var(--accent);color:white;font-size:29px;box-shadow:0 8px 22px #246b5940;z-index:4}
+.page{display:none}.page.active{display:block}
+.formcard{background:#fff;border-radius:20px;padding:17px;box-shadow:var(--shadow);margin-bottom:13px}
+.field{display:block;margin:13px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.field input,.field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fafbfb;color:var(--ink);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.primary{border:0;background:var(--accent);color:white;border-radius:13px;padding:14px 17px;font-weight:700;width:100%;margin-top:8px}
+.secondary{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 13px;color:var(--ink)}
+.pill{display:inline-block;background:var(--soft);color:var(--accent);border-radius:99px;padding:5px 9px;font-size:11px;font-weight:650}
+.muted{color:var(--muted)}.big{font-size:27px;font-weight:750;letter-spacing:-.7px}
+.barwrap{height:150px;display:flex;align-items:end;gap:8px;padding:10px 4px 0}.barcol{flex:1;text-align:center;min-width:0}.bar{background:#dce9e4;border-radius:7px 7px 3px 3px;min-height:4px}.bar.activebar{background:var(--accent)}.barcol small{font-size:10px;color:var(--muted);display:block;margin-top:7px}
+.empty{text-align:center;color:var(--muted);padding:24px 12px;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.danger{color:var(--red)}.note{font-size:12px;line-height:1.5;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#10181566;display:none;align-items:end;z-index:10}.modal.show{display:flex}.sheet{background:var(--bg);width:100%;max-width:520px;margin:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#e9ecec;border-radius:50%;width:32px;height:32px;font-size:19px}
+@media(min-width:600px){body{padding-top:18px}.app{padding-bottom:30px}nav{max-width:520px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="eyebrow">ЛИЧНЫЙ ФИНАНСОВЫЙ ТРЕКЕР</div><div class="brand">Мои финансы</div></div><button class="month" id="monthBtn"></button></header>
+
+<section class="page active" id="home">
+<div class="hero"><div class="label">Расходы за выбранный месяц</div><div class="amount" id="monthSpend">0 ₽</div><div class="hero-grid"><div><small>Доходы</small><b id="monthIncome">0 ₽</b></div><div><small>Остаток после операций</small><b id="monthNet">0 ₽</b></div></div></div>
+<div class="section-head"><h2>Обзор</h2><span class="pill" id="monthLabel"></span></div>
+<div class="cards">
+<div class="card"><small>Покупки и счета</small><strong id="purchaseTotal">0 ₽</strong><div class="sub">Расходы без ипотеки</div></div>
+<div class="card"><small>В ипотеку за месяц</small><strong id="mortgageTotal">0 ₽</strong><div class="sub">Платёж + досрочные</div></div>
+<div class="card"><small>Остаток долга</small><strong id="debtCard">5,8 млн ₽</strong><div class="sub">По последним данным</div></div>
+<div class="card"><small>Всего операций</small><strong id="txCount">0</strong><div class="sub">За выбранный месяц</div></div>
+</div>
+<div class="section-head"><h2>Ипотека</h2><button class="link" onclick="showPage('mortgage')">Подробнее →</button></div>
+<div class="card"><div class="minirow"><span>Погашено от первоначальной суммы</span><b id="paidPct">0%</b></div><div class="progress"><span id="paidBar" style="width:0%"></span></div><div class="minirow"><span id="debtLabel">Остаток 5 800 000 ₽</span><span id="rateLabel">6% годовых</span></div></div>
+<div class="section-head"><h2>Последние операции</h2><button class="link" onclick="showPage('transactions')">Все →</button></div>
+<div class="list" id="recentList"><div class="empty">Пока нет операций. Нажми «+», чтобы добавить первую.</div></div>
+</section>
+
+<section class="page" id="transactions">
+<div class="section-head"><h2>Операции</h2><button class="secondary" onclick="openTx()">＋ Добавить</button></div>
+<div class="row2"><div class="field"><label>Месяц</label><input type="month" id="filterMonth"></div><div class="field"><label>Тип</label><select id="filterType"><option value="all">Все операции</option><option value="expense">Расходы</option><option value="income">Доходы</option><option value="mortgage">Ипотека</option></select></div></div>
+<div class="list" id="allList"></div>
+</section>
+
+<section class="page" id="mortgage">
+<div class="hero"><div class="label">Текущий остаток долга</div><div class="amount" id="mortgageDebt">5 800 000 ₽</div><div class="hero-grid"><div><small>Ставка</small><b id="mortgageRate">6%</b></div><div><small>Ежемесячный платёж</small><b id="mortgagePayment">36 000 ₽</b></div></div></div>
+<h2>Параметры кредита</h2><div class="formcard">
+<div class="field"><label>Первоначальная сумма кредита, ₽</label><input id="principal" type="number" min="0" step="1000"></div>
+<div class="row2"><div class="field"><label>Годовая ставка, %</label><input id="rate" type="number" min="0" max="100" step=".1"></div><div class="field"><label>Обязательный платёж, ₽</label><input id="payment" type="number" min="0" step="100"></div></div>
+<div class="field"><label>Текущий остаток долга, ₽</label><input id="debt" type="number" min="0" step="1000"></div>
+<div class="field"><label>Плановое досрочное погашение в месяц, ₽</label><input id="extraPlan" type="number" min="0" step="1000"></div>
+<button class="primary" onclick="saveMortgage()">Сохранить параметры</button>
+<p class="note">Плановые значения используются для ориентировочного прогноза. Фактический график банка может отличаться из-за даты платежа, начисления процентов и условий договора.</p>
+</div>
+<h2>Прогноз погашения</h2><div class="formcard"><div class="minirow"><span>При платеже + досрочном взносе</span><b id="forecastMonthly">106 000 ₽/мес.</b></div><div class="big" id="forecastDate" style="margin-top:10px">—</div><div class="note" id="forecastDetail">Ориентировочная оценка при неизменной ставке и регулярных взносах.</div></div>
+<h2>Добавить взнос по ипотеке</h2><div class="formcard">
+<div class="row2"><div class="field"><label>Сумма, ₽</label><input id="mortAmount" type="number" min="1" placeholder="70000"></div><div class="field"><label>Дата</label><input id="mortDate" type="date"></div></div>
+<div class="field"><label>Тип взноса</label><select id="mortKind"><option value="regular">Ежемесячный платёж</option><option value="early">Досрочное погашение</option></select></div>
+<div class="field"><label>Комментарий</label><input id="mortNote" placeholder="Например, уменьшение срока"></div>
+<button class="primary" onclick="addMortgage()">Записать взнос</button>
+</div>
+<div class="section-head"><h2>История взносов</h2></div><div class="list" id="mortHistory"></div>
+</section>
+
+<section class="page" id="analytics">
+<h2>Аналитика</h2><div class="formcard"><div class="field"><label>Период</label><input type="month" id="analyticsMonth"></div><div class="minirow"><span>Расходы за месяц</span><b id="analyticsTotal">0 ₽</b></div><div class="barwrap" id="bars"></div></div>
+<h2>Расходы по категориям</h2><div class="list" id="categoryList"></div>
+</section>
+
+<section class="page" id="settings">
+<h2>Данные и настройки</h2><div class="formcard">
+<p><b>Хранение данных</b></p><p class="note">Операции сохраняются в локальном хранилище браузера на этом устройстве. Они не отправляются на сервер. Регулярно делай резервную копию.</p>
+<div class="actions"><button class="secondary" onclick="exportData()">Экспортировать резервную копию</button><button class="secondary" onclick="document.getElementById('importFile').click()">Импортировать копию</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+</div>
+<div class="formcard"><b>Управление данными</b><p class="note">Удаление операций нельзя отменить. Сначала экспортируй резервную копию.</p><button class="secondary danger" onclick="clearData()">Удалить все операции</button></div>
+<div class="formcard"><b>О приложении</b><p class="note">Мои финансы · версия 1.0<br>Локальный финансовый трекер для личного использования.</p></div>
+</section>
+</div>
+
+<button class="fab" id="fab" onclick="openTx()" aria-label="Добавить операцию">+</button>
+<nav>
+<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Главная</button>
+<button data-page="transactions" onclick="showPage('transactions')"><span>↕</span>Операции</button>
+<button data-page="mortgage" onclick="showPage('mortgage')"><span>⌂</span>Ипотека</button>
+<button data-page="analytics" onclick="showPage('analytics')"><span>▥</span>Аналитика</button>
+<button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Ещё</button>
+</nav>
+
+<div class="modal" id="txModal" onclick="if(event.target===this)closeTx()"><div class="sheet"><div class="sheethead"><h2 style="margin:0">Новая операция</h2><button class="close" onclick="closeTx()">×</button></div>
+<div class="field"><label>Тип операции</label><select id="txType" onchange="updateTxCategories()"><option value="expense">Расход</option><option value="income">Доход</option></select></div>
+<div class="field"><label>Сумма, ₽</label><input id="txAmount" type="number" min="1" step=".01" placeholder="Например, 1250"></div>
+<div class="field"><label>Категория</label><select id="txCategory"></select></div>
+<div class="field"><label>Название / магазин</label><input id="txTitle" placeholder="Например, Продукты в магазине"></div>
+<div class="field"><label>Дата</label><input id="txDate" type="date"></div>
+<div class="field"><label>Комментарий (необязательно)</label><input id="txNote" placeholder="Дополнительная информация"></div>
+<button class="primary" onclick="addTx()">Сохранить операцию</button>
+</div></div>
+<script>
+const KEY='myFinanceLocalV1';
+const defaults={transactions:[],mortgage:{principal:5800000,rate:6,payment:36000,debt:5800000,extraPlan:70000}};
+let db=load();
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+const fmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Number(n)||0)+' ₽';
+const isoToday=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const monthNow=()=>isoToday().slice(0,7);
+let selectedMonth=monthNow();
+function monthOf(x){return (x.date||'').slice(0,7)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('fab').style.display=['home','transactions'].includes(p)?'block':'none';if(p==='analytics')renderAnalytics();if(p==='transactions')renderTransactions()}
+function txRows(arr){if(!arr.length)return '<div class="empty">Операций пока нет</div>';return arr.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(t=>`<div class="tx"><div class="ico">${t.type==='income'?'↗':t.type==='mortgage'?'⌂':(t.icon||'•')}</div><div class="txmain"><b>${esc(t.title||t.category||'Операция')}</b><small>${esc(t.category||'')} · ${fmtDate(t.date)}</small></div><div class="txval ${t.type==='income'?'positive':''}">${t.type==='income'?'+':'−'}${fmt(t.amount)}</div></div>`).join('')}
+function fmtDate(s){if(!s)return '';let [y,m,d]=s.split('-');return `${d}.${m}.${y}`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function monthTransactions(){return db.transactions.filter(t=>monthOf(t)===selectedMonth)}
+function render(){let arr=monthTransactions(),sp=arr.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0),inc=arr.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),mort=arr.filter(t=>t.type==='mortgage').reduce((s,t)=>s+t.amount,0),buy=sp;
+document.getElementById('monthSpend').textContent=fmt(sp);document.getElementById('monthIncome').textContent=fmt(inc);document.getElementById('monthNet').textContent=fmt(inc-sp-mort);document.getElementById('purchaseTotal').textContent=fmt(buy);document.getElementById('mortgageTotal').textContent=fmt(mort);document.getElementById('debtCard').textContent=compact(db.mortgage.debt);document.getElementById('txCount').textContent=arr.length;document.getElementById('monthLabel').textContent=monthName(selectedMonth);document.getElementById('monthBtn').textContent=monthName(selectedMonth);
+let pct=db.mortgage.principal?Math.max(0,Math.min(100,(1-db.mortgage.debt/db.mortgage.principal)*100)):0;document.getElementById('paidPct').textContent=pct.toFixed(1)+'%';document.getElementById('paidBar').style.width=pct+'%';document.getElementById('debtLabel').textContent='Остаток '+fmt(db.mortgage.debt);document.getElementById('rateLabel').textContent=db.mortgage.rate+'% годовых';document.getElementById('recentList').innerHTML=txRows(db.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5));renderTransactions();renderMortgage()}
+function compact(n){n=Number(n)||0;return n>=1000000?(n/1000000).toFixed(2).replace('.',',')+' млн ₽':fmt(n)}
+function monthName(m){let [y,mo]=m.split('-');return new Date(+y,+mo-1,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}
+document.getElementById('monthBtn').onclick=()=>{let v=prompt('Введите месяц в формате ГГГГ-ММ',selectedMonth);if(v&&/^\d{4}-\d{2}$/.test(v)){selectedMonth=v;render()}};
+function openTx(){document.getElementById('txModal').classList.add('show');document.getElementById('txDate').value=isoToday();document.getElementById('txAmount').value='';document.getElementById('txTitle').value='';document.getElementById('txNote').value='';updateTxCategories()}
+function closeTx(){document.getElementById('txModal').classList.remove('show')}
+function updateTxCategories(){let type=document.getElementById('txType').value;let cats=type==='income'?['Зарплата','Подработка','Подарки','Возврат','Другое']:['Продукты','Кафе и рестораны','Транспорт','Дом и быт','Покупки','Здоровье','Развлечения','Подписки','Путешествия','Связь','Коммунальные услуги','Другое'];document.getElementById('txCategory').innerHTML=cats.map(c=>`<option>${c}</option>`).join('')}
+function addTx(){let amount=Number(document.getElementById('txAmount').value);if(!(amount>0)){alert('Укажи сумму больше нуля');return}let type=document.getElementById('txType').value;db.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type,amount,category:document.getElementById('txCategory').value,title:document.getElementById('txTitle').value.trim()||document.getElementById('txCategory').value,date:document.getElementById('txDate').value||isoToday(),note:document.getElementById('txNote').value});closeTx();save()}
+function renderTransactions(){let f=document.getElementById('filterMonth');if(!f.value)f.value=selectedMonth;let type=document.getElementById('filterType').value||'all';let arr=db.transactions.filter(t=>(!f.value||monthOf(t)===f.value)&&(type==='all'||t.type===type));document.getElementById('allList').innerHTML=txRows(arr)}
+document.getElementById('filterMonth').addEventListener('change',renderTransactions);document.getElementById('filterType').addEventListener('change',renderTransactions);
+function renderMortgage(){let m=db.mortgage;document.getElementById('mortgageDebt').textContent=fmt(m.debt);document.getElementById('mortgageRate').textContent=m.rate+'%';document.getElementById('mortgagePayment').textContent=fmt(m.payment);['principal','rate','payment','debt','extraPlan'].forEach(k=>document.getElementById(k).value=m[k]??0);document.getElementById('mortDate').value=isoToday();document.getElementById('mortHistory').innerHTML=txRows(db.transactions.filter(t=>t.type==='mortgage'));let monthly=m.payment+m.extraPlan,bal=m.debt,months=0,interestTotal=0,r=m.rate/1200;while(bal>0&&months<1200){let interest=bal*r,principal=monthly-interest;if(principal<=0)break;interestTotal+=interest;bal=Math.max(0,bal-principal);months++}document.getElementById('forecastMonthly').textContent=fmt(monthly)+'/мес.';if(bal===0&&months>0){let end=new Date();end.setMonth(end.getMonth()+months);document.getElementById('forecastDate').textContent='Примерно '+end.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});document.getElementById('forecastDetail').textContent='Осталось около '+months+' мес. Расчётная сумма процентов от текущего остатка: '+fmt(interestTotal)+'. Это математическая оценка, не график банка.'}else{document.getElementById('forecastDate').textContent='Нужна корректировка платежа';document.getElementById('forecastDetail').textContent='Платёж должен превышать ежемесячные проценты. Проверь сумму платежа и ставку.'}}
+function saveMortgage(){let m={};['principal','rate','payment','debt','extraPlan'].forEach(k=>m[k]=Number(document.getElementById(k).value)||0);if(m.debt>m.principal){alert('Остаток долга не может быть больше первоначальной суммы');return}db.mortgage=m;save();alert('Параметры ипотеки сохранены')}
+function addMortgage(){let amount=Number(document.getElementById('mortAmount').value);if(!(amount>0)){alert('Укажи сумму взноса');return}let kind=document.getElementById('mortKind').value;db.transactions.push({id:String(Date.now()),type:'mortgage',amount,category:kind==='regular'?'Ежемесячный платёж':'Досрочное погашение',title:kind==='regular'?'Платёж по ипотеке':'Досрочное погашение',date:document.getElementById('mortDate').value||isoToday(),note:document.getElementById('mortNote').value,kind});if(kind==='early'){db.mortgage.debt=Math.max(0,db.mortgage.debt-amount)}else{let interest=db.mortgage.debt*db.mortgage.rate/1200;db.mortgage.debt=Math.max(0,db.mortgage.debt-Math.max(0,amount-interest))}document.getElementById('mortAmount').value='';document.getElementById('mortNote').value='';save();alert('Взнос добавлен. Остаток долга обновлён ориентировочно.')}
+function renderAnalytics(){let m=document.getElementById('analyticsMonth');if(!m.value)m.value=selectedMonth;let month=m.value;let arr=db.transactions.filter(t=>t.type==='expense'&&monthOf(t)===month);let total=arr.reduce((s,t)=>s+t.amount,0);document.getElementById('analyticsTotal').textContent=fmt(total);let days=['01–05','06–10','11–15','16–20','21–25','26–31'];let vals=days.map((_,i)=>arr.filter(t=>Math.min(5,Math.floor((Number(t.date.slice(8,10))-1)/5))===i).reduce((s,t)=>s+t.amount,0));let max=Math.max(1,...vals);document.getElementById('bars').innerHTML=vals.map((v,i)=>`<div class="barcol"><div class="bar ${i===new Date().getDate()/5|0?'activebar':''}" style="height:${Math.max(4,v/max*110)}px"></div><small>${days[i]}</small></div>`).join('');let cats={};arr.forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);let entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);document.getElementById('categoryList').innerHTML=entries.length?entries.map(([c,v])=>`<div class="tx"><div class="txmain"><b>${esc(c)}</b><small>${total?(v/total*100).toFixed(0):0}% расходов</small></div><div class="txval">${fmt(v)}</div></div>`).join(''):'<div class="empty">За этот месяц расходов пока нет</div>'}
+document.getElementById('analyticsMonth').addEventListener('change',renderAnalytics);
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-finance-backup-'+isoToday()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.transactions)||!x.mortgage)throw 0;db=x;save();alert('Резервная копия восстановлена')}catch(_){alert('Не удалось прочитать файл резервной копии')}};r.readAsText(f);e.target.value=''}
+function clearData(){if(confirm('Точно удалить все операции? Параметры ипотеки сохранятся.')){db.transactions=[];save()}}
+render();updateTxCategories();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+</body></html>
