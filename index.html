@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f6fb">
+<meta name="theme-color" content="#F5F4EF">
 <meta name="apple-mobile-web-app-title" content="Мои финансы">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -87,6 +87,33 @@ nav{background:rgba(247,249,255,.84);border-top:1px solid var(--line);backdrop-f
  .positive{color:#69d7c1}.negative{color:var(--ink)}.danger{color:var(--red)}
 }
 @media(prefers-reduced-motion:no-preference){.card,button,.fab,.hero{transition:transform .18s ease,box-shadow .18s ease,background .2s ease}.card:active{transform:scale(.99)}button:active{transform:scale(.98)}}
+
+
+/* SWISS EMERALD — restrained editorial finance design, adaptive light/dark */
+:root{color-scheme:light;--bg:#F5F4EF;--card:#FFFFFF;--ink:#202820;--muted:#788078;--line:#E5E7E1;--accent:#167C58;--soft:#E8F2EC;--red:#C65D55;--blue:#167C58;--shadow:0 7px 22px rgba(27,42,32,.055)}
+html{background:var(--bg)}body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;transition:background .2s,color .2s}
+.app{max-width:520px;padding-left:18px;padding-right:18px}
+header{padding:20px 2px 18px}.eyebrow{font-size:10px;letter-spacing:.14em;font-weight:750;color:var(--muted)}.brand{font-size:25px;font-weight:720;letter-spacing:-1.05px;color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
+.month{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:none;color:var(--ink);font-weight:650}
+h2{font-size:17px;font-weight:740;letter-spacing:-.55px;margin:23px 2px 12px}
+/* Mixed cards: one distinctive balance panel, all supporting data stays quiet */
+.hero{background:#173F30;color:#fff;border:0;border-radius:22px;padding:22px;box-shadow:0 12px 26px rgba(19,61,44,.13);position:relative;overflow:hidden}
+.hero:before,.hero:after{display:none!important}.hero .label{color:#D2E5D9}.amount{font-size:36px;font-weight:760;letter-spacing:-1.5px}.hero-grid{border-top:1px solid rgba(255,255,255,.2)}.hero-grid small{color:#C1D8CA}
+.cards{gap:9px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:none}.card small{color:var(--muted)}.card strong{font-size:19px;font-weight:730;letter-spacing:-.7px}
+.section-head{margin:23px 2px 10px}.list{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:none}.tx{border-bottom-color:var(--line);padding:13px 14px}.ico{background:var(--soft);border-radius:12px}.positive{color:var(--accent)}
+.progress{background:#E8ECE7}.progress span{background:var(--accent)}.bar{background:#DCE8DF}.bar.activebar{background:var(--accent)}
+nav{background:rgba(255,255,255,.94);border-top:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}nav button{color:#858D85;font-size:9px;font-weight:620}nav button.active{color:var(--accent);font-weight:760}nav button.active span{filter:none;transform:none}
+.fab{background:var(--accent);border-radius:17px;box-shadow:0 7px 18px rgba(22,124,88,.23);width:53px;height:53px}
+.formcard,details.fold{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:none}details.fold>summary{color:var(--ink)}details.fold>summary:after{color:var(--accent)}
+.field input,.field select{background:var(--bg);border:1px solid var(--line);border-radius:11px;color:var(--ink)}.field input:focus,.field select:focus{border-color:var(--accent);outline:2px solid rgba(22,124,88,.12)}
+.primary{background:var(--accent);border-radius:11px}.secondary,.smallbtn{background:var(--card);border:1px solid var(--line);border-radius:11px;color:var(--ink)}.pill{background:var(--soft);color:var(--accent)}
+.action-choice{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:none}.action-choice .symbol{filter:none}.sheet{background:var(--bg)}.close{background:var(--soft);color:var(--ink)}
+.event-item{border-bottom-color:var(--line)}.property-entry{border-bottom-color:var(--line)}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--bg:#171D1A;--card:#222B26;--ink:#F1F2EC;--muted:#A7B1AA;--line:#354139;--accent:#50C697;--soft:#293D33;--red:#F08076;--blue:#50C697;--shadow:0 8px 24px rgba(0,0,0,.2)}
+ html,body{background:var(--bg);color:var(--ink)}.hero{background:#173F30;box-shadow:0 12px 28px rgba(0,0,0,.24)}.card,.list,.formcard,details.fold,.action-choice{background:var(--card);border-color:var(--line)}.month,.secondary,.smallbtn{background:var(--card);border-color:var(--line);color:var(--ink)}.field input,.field select{background:#1B241F;border-color:var(--line);color:var(--ink)}nav{background:rgba(27,35,30,.94);border-top-color:var(--line)}nav button{color:#A1AAA3}.ico{background:#293D33}.progress{background:#354139}.bar{background:#354139}.bar.activebar{background:var(--accent)}.sheet{background:var(--bg)}.close{background:#293D33;color:var(--ink)}.negative{color:var(--ink)}
+}
+@media(prefers-reduced-motion:no-preference){.card,button,.fab,.hero{transition:transform .16s ease,box-shadow .16s ease,background .2s ease}.card:active{transform:scale(.995)}button:active{transform:scale(.985)}}
 
 </style>
 </head>
@@ -382,6 +409,6 @@ function renderDebtors(){
 
 function clearData(){if(confirm('Точно удалить все операции? Параметры ипотеки сохранятся.')){db.transactions=[];save()}}
 processRecurring();render();renderExtras();updateTxCategories();['goalMoveDate','recStart'].forEach(id=>{let el=document.getElementById(id);if(el)el.value=isoToday()});if(document.getElementById('monthlyBudget'))document.getElementById('monthlyBudget').value=db.monthlyBudget||'';
-const auroraScheme=window.matchMedia('(prefers-color-scheme: dark)');function updateAuroraTheme(){const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.setAttribute('content',auroraScheme.matches?'#0b1020':'#f4f6fb')}updateAuroraTheme();if(auroraScheme.addEventListener)auroraScheme.addEventListener('change',updateAuroraTheme);else if(auroraScheme.addListener)auroraScheme.addListener(updateAuroraTheme);
+const colorScheme=window.matchMedia('(prefers-color-scheme: dark)');function updateThemeColor(){const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.setAttribute('content',colorScheme.matches?'#171D1A':'#F5F4EF')}updateThemeColor();if(colorScheme.addEventListener)colorScheme.addEventListener('change',updateThemeColor);else if(colorScheme.addListener)colorScheme.addListener(updateThemeColor);
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
 </body></html>
