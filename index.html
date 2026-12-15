@@ -166,7 +166,32 @@ function saveMortgage(){let m={};['principal','rate','payment','debt','extraPlan
 function addMortgage(){let amount=Number(document.getElementById('mortAmount').value);if(!(amount>0)){alert('Укажи сумму взноса');return}let kind=document.getElementById('mortKind').value;db.transactions.push({id:String(Date.now()),type:'mortgage',amount,category:kind==='regular'?'Ежемесячный платёж':'Досрочное погашение',title:kind==='regular'?'Платёж по ипотеке':'Досрочное погашение',date:document.getElementById('mortDate').value||isoToday(),note:document.getElementById('mortNote').value,kind});if(kind==='early'){db.mortgage.debt=Math.max(0,db.mortgage.debt-amount)}else{let interest=db.mortgage.debt*db.mortgage.rate/1200;db.mortgage.debt=Math.max(0,db.mortgage.debt-Math.max(0,amount-interest))}document.getElementById('mortAmount').value='';document.getElementById('mortNote').value='';save();alert('Взнос добавлен. Остаток долга обновлён ориентировочно.')}
 function renderAnalytics(){let m=document.getElementById('analyticsMonth');if(!m.value)m.value=selectedMonth;let month=m.value;let arr=db.transactions.filter(t=>t.type==='expense'&&monthOf(t)===month);let total=arr.reduce((s,t)=>s+t.amount,0);document.getElementById('analyticsTotal').textContent=fmt(total);let days=['01–05','06–10','11–15','16–20','21–25','26–31'];let vals=days.map((_,i)=>arr.filter(t=>Math.min(5,Math.floor((Number(t.date.slice(8,10))-1)/5))===i).reduce((s,t)=>s+t.amount,0));let max=Math.max(1,...vals);document.getElementById('bars').innerHTML=vals.map((v,i)=>`<div class="barcol"><div class="bar ${i===new Date().getDate()/5|0?'activebar':''}" style="height:${Math.max(4,v/max*110)}px"></div><small>${days[i]}</small></div>`).join('');let cats={};arr.forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);let entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);document.getElementById('categoryList').innerHTML=entries.length?entries.map(([c,v])=>`<div class="tx"><div class="txmain"><b>${esc(c)}</b><small>${total?(v/total*100).toFixed(0):0}% расходов</small></div><div class="txval">${fmt(v)}</div></div>`).join(''):'<div class="empty">За этот месяц расходов пока нет</div>'}
 document.getElementById('analyticsMonth').addEventListener('change',renderAnalytics);
-function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-finance-backup-'+isoToday()+'.json';a.click();URL.revokeObjectURL(a.href)}
+async function exportData(){
+  const fileName='my-finance-backup-'+isoToday()+'.json';
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const file=new File([blob],fileName,{type:'application/json'});
+  // iPhone/iPad: use the native Share sheet so the user can choose Save to Files.
+  try{
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Резервная копия «Мои финансы»'});
+      return;
+    }
+  }catch(err){
+    if(err && err.name==='AbortError') return;
+  }
+  // Fallback for browsers without file sharing. Keep the Blob URL alive long enough for iOS.
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=fileName;a.textContent='Скачать резервную копию';
+  a.style.cssText='display:block;margin:12px 0;padding:14px;background:#216b59;color:white;border-radius:12px;text-align:center;font-weight:700';
+  const host=document.querySelector('#settings .formcard');
+  if(host){
+    const old=host.querySelector('.backup-download');if(old)old.remove();
+    const wrap=document.createElement('div');wrap.className='backup-download';wrap.appendChild(a);host.appendChild(wrap);
+  }
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  alert('Если файл не скачался автоматически, нажми появившуюся кнопку «Скачать резервную копию».');
+}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.transactions)||!x.mortgage)throw 0;db=x;save();alert('Резервная копия восстановлена')}catch(_){alert('Не удалось прочитать файл резервной копии')}};r.readAsText(f);e.target.value=''}
 function clearData(){if(confirm('Точно удалить все операции? Параметры ипотеки сохранятся.')){db.transactions=[];save()}}
 render();updateTxCategories();
