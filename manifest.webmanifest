@@ -1,1 +1,14 @@
-{"name":"Мои финансы","short_name":"Финансы","start_url":"./","display":"standalone","background_color":"#F5F4EF","theme_color":"#167C58","lang":"ru"}
+{
+  "name": "Мои финансы",
+  "short_name": "Финансы",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F4EF",
+  "theme_color": "#167C58",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
